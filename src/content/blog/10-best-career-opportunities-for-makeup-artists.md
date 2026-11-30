@@ -6,7 +6,7 @@ author: "Stephy Sebastian & LivArt Faculty"
 category: "Career Guides"
 readTime: "7 min read"
 image: "/images/academy-live/bridal_makeup_live_session.jpg"
-featured: true
+featured: false
 ---
 
 The beauty and cosmetic artistry industry in India has undergone an unprecedented transformation. No longer viewed simply as a salon-bound service, professional makeup artistry is now one of the highest-earning, creatively rewarding, and globally mobile careers available today.

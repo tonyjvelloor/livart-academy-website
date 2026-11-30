@@ -35,7 +35,10 @@ export default defineConfig({
     '/hd-bridal-makeup-tips-for-a-flawless-look': '/blog/hd-bridal-makeup-tips-for-a-flawless-look/',
     '/cosmetology-vs-esthetician-choosing-the-right-career': '/blog/cosmetology-vs-esthetician-choosing-the-right-career/',
     '/acknowledge-your-beauty-makeup-myths-and-facts-for-your-beauty-boost': '/blog/acknowledge-your-beauty-makeup-myths-and-facts-for-your-beauty-boost/',
-    '/10-best-career-opportunities-for-makeup-artists': '/blog/10-best-career-opportunities-for-makeup-artists/'
+    '/10-best-career-opportunities-for-makeup-artists': '/blog/10-best-career-opportunities-for-makeup-artists/',
+    // Short vanity URLs for Steffy's YouTube Face Shape Guide download & article
+    '/face-shape-guide': '/blog/how-to-measure-your-face-shape-and-find-your-hairstyle/',
+    '/face-shape': '/blog/how-to-measure-your-face-shape-and-find-your-hairstyle/'
   },
 
   integrations: [

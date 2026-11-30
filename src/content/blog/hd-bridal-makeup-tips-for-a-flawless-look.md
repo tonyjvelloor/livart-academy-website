@@ -6,7 +6,7 @@ author: "Stephy Sebastian & LivArt Faculty"
 category: "Bridal & Artistry"
 readTime: "8 min read"
 image: "/images/academy-live/bridal_couture_transformation.jpg"
-featured: true
+featured: false
 ---
 
 Kerala weddings are emotionally intense, visually spectacular, and technically demanding for a bridal makeup artist. With humid coastal weather, blinding church halogen lighting, outdoor temple sunshine, and high-resolution 4K/8K cinematography lenses capturing every single pore, ordinary party makeup simply will not survive.
