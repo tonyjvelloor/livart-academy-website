@@ -1,8 +1,8 @@
 ---
-title: "How to Measure Your Face Shape & Find Your Perfect Hairstyle (Free PDF Guide) | Steffy Sebastian"
-description: "Download Steffy Sebastian's official 8-page LivArt Face Shape Self-Assessment Worksheet & Hairstyle Guide, or use our live Face Ratio Calculator (R = L ÷ C) to find the most flattering haircut for Straight, Wavy, Curly, and Coily hair."
+title: "How to Measure Your Face Shape & Find Your Perfect Hairstyle (Free PDF Guide) | Stephy Sebastian"
+description: "Download Stephy Sebastian's official 8-page LivArt Face Shape Self-Assessment Worksheet & Hairstyle Guide, or use our live Face Ratio Calculator (R = L ÷ C) to find the most flattering haircut for Straight, Wavy, Curly, and Coily hair."
 pubDate: 2026-11-30
-author: "Steffy Sebastian (Founder, LivArt)"
+author: "Stephy Sebastian (Founder, LivArt)"
 category: "Hair Architecture"
 readTime: "10 min read"
 image: "/images/academy-live/haircut_transformation_live.jpg"
@@ -27,7 +27,7 @@ If you came here from my YouTube video on **How to Measure Your Face Shape**, we
     <div class="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
       <a
         href="/downloads/livart-face-shape-guide.pdf"
-        download="LivArt-Face-Shape-Guide-Steffy-Sebastian.pdf"
+        download="LivArt-Face-Shape-Guide-Stephy-Sebastian.pdf"
         class="px-6 py-4 rounded-xl bg-primary hover:bg-primary-fixed text-white font-bold text-sm uppercase tracking-wider text-center transition-all shadow-lg flex items-center justify-center gap-2"
       >
         <span>&darr; Download Free PDF Guide (4.8 MB)</span>
@@ -48,7 +48,7 @@ If you came here from my YouTube video on **How to Measure Your Face Shape**, we
 
 ## Why Face-Shape Analysis Is the Secret to a Great Haircut
 
-Every week at **LivArt Salon & Makeup Studio** and on the training floor at **LivArt Beauty Academy in Ernakulam, Kerala**, I meet clients who bring a celebrity reference photo and ask: *"Steffy, why didn't this haircut look the same on me last time I tried it?"*
+Every week at **LivArt Salon & Makeup Studio** and on the training floor at **LivArt Beauty Academy in Ernakulam, Kerala**, I meet clients who bring a celebrity reference photo and ask: *"Stephy, why didn't this haircut look the same on me last time I tried it?"*
 
 Nine times out of ten, the stylist copied the **haircut** without reading the **canvas**.
 
@@ -250,7 +250,7 @@ Then combine your ratio `R` with your relative widths (`F`, `C`, `J`) and jawlin
 | **Oblong** | `> 1.50` | `F`, `C`, `J` are nearly equal | Long vertical silhouette |
 | **Triangle** | Any ratio | `J > C > F` | Jawline wider than temples/forehead |
 
-> **Stylist Note from Steffy:** At overlapping ratio boundaries (for example, `R = 1.24` or `R = 1.51`), always use your width comparison (`F` vs `C` vs `J`) and jawline angle to decide. Remember, these categories are an artistic styling compass — not a rigid geometric box!
+> **Stylist Note from Stephy:** At overlapping ratio boundaries (for example, `R = 1.24` or `R = 1.51`), always use your width comparison (`F` vs `C` vs `J`) and jawline angle to decide. Remember, these categories are an artistic styling compass — not a rigid geometric box!
 
 ---
 
@@ -335,7 +335,7 @@ A haircut that flatters a **Round** face with **Straight** hair behaves complete
 Many faces naturally sit between two categories — such as an **Oval-Heart** or a **Soft Square**. Beyond geometry, a professional stylist also evaluates your **hair density, curl shrinkage, cowlicks, neck length, glasses, and daily styling routine**.
 
 * **Book a Personal Face-Shape & Haircut Consultation in Kochi:** If you are near Ernakulam, Kerala, visit **LivArt Salon & Makeup Studio**. Our stylists will measure your face in person and design a cut tailored to your texture and lifestyle.
-  * **Salon WhatsApp Booking:** **[+91 70120 59591](https://wa.me/917012059591?text=Hi%20Steffy%20%26%20LivArt%20Salon%2C%20I%20downloaded%20the%20Face%20Shape%20Guide%20and%20would%20like%20a%20haircut%20consultation)**
+  * **Salon WhatsApp Booking:** **[+91 70120 59591](https://wa.me/917012059591?text=Hi%20Stephy%20%26%20LivArt%20Salon%2C%20I%20downloaded%20the%20Face%20Shape%20Guide%20and%20would%20like%20a%20haircut%20consultation)**
 
 ---
 
@@ -356,7 +356,7 @@ If you want to turn your passion for **Hair, Make-Up, and Skin** into a high-inc
   </div>
   <a
     href="/downloads/livart-face-shape-guide.pdf"
-    download="LivArt-Face-Shape-Guide-Steffy-Sebastian.pdf"
+    download="LivArt-Face-Shape-Guide-Stephy-Sebastian.pdf"
     class="px-5 py-3 rounded-xl bg-primary hover:bg-primary-fixed text-white font-bold text-xs uppercase tracking-wider transition-all shadow-md shrink-0"
   >
     &darr; Download Face Shape Guide PDF
