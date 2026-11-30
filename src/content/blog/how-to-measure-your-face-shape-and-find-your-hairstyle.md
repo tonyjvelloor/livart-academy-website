@@ -73,7 +73,10 @@ Feel for the most prominent outer curve of your cheekbones (just below the outer
 ### 3. `J` — Jawline Width
 Place the tape at the corner of your jaw (just below your ear) and measure along the jawbone to the centre point below your lips (the tip of your chin), exactly as shown in the video. Then **multiply that one-side measurement by 2**:
 
-$$\text{Jawline Width } (J) = \text{One-Side Jaw Measurement} \times 2$$
+<div class="my-4 p-4 rounded-xl bg-surface-container border border-primary/25 text-center not-prose">
+  <span class="text-xs uppercase tracking-widest text-primary font-bold block mb-1">Jawline Calculation Formula</span>
+  <code class="text-base sm:text-lg font-bold text-white">J = One-Side Jaw Measurement &times; 2</code>
+</div>
 
 * **Record this total as `J`.**
 
@@ -147,7 +150,7 @@ Once you have `F`, `C`, `J`, and `L`, enter them below (in cm or inches) to calc
   </div>
 </div>
 
-<script is:inline>
+<script>
   (function() {
     const btn = document.getElementById('calc-btn');
     if (!btn) return;
@@ -230,7 +233,10 @@ Once you have `F`, `C`, `J`, and `L`, enter them below (in cm or inches) to calc
 
 Divide your **Face Length (`L`)** by your **Cheekbone Width (`C`)**:
 
-$$R = \frac{\text{Face Length } (L)}{\text{Cheekbone Width } (C)}$$
+<div class="my-4 p-4 rounded-xl bg-surface-container border border-primary/25 text-center not-prose">
+  <span class="text-xs uppercase tracking-widest text-primary font-bold block mb-1">Face Ratio Formula</span>
+  <code class="text-base sm:text-lg font-bold text-white">R = Face Length (L) &divide; Cheekbone Width (C)</code>
+</div>
 
 Then combine your ratio `R` with your relative widths (`F`, `C`, `J`) and jawline contour using this master chart from page 3 of our guide:
 
