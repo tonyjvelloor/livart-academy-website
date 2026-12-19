@@ -269,6 +269,53 @@ header,
 }
 
 /* ==========================================================================
+   LONG-FORM TEXT (blog articles, location pages, privacy policy, terms)
+   Only direct children are styled, so custom boxes placed inside an article
+   (download card, face shape calculator) keep their own design.
+   ========================================================================== */
+@layer components {
+  .prose { overflow-wrap: break-word; }
+  .prose > :is(p, ul, ol, table, blockquote) { color: #d1d5db; font-size: 1rem; line-height: 1.75; }
+  .prose > p { margin: 0 0 1.25em; }
+  .prose > :is(h1, h2, h3, h4) { color: #f9fafb; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; scroll-margin-top: 6rem; }
+  .prose > :is(h1, h2) { font-size: 1.5rem; line-height: 1.3; margin: 2.25em 0 0.75em; }
+  .prose > h3 { font-size: 1.2rem; line-height: 1.4; margin: 1.8em 0 0.6em; }
+  .prose > h4 { font-size: 1.05rem; line-height: 1.5; margin: 1.6em 0 0.5em; }
+  .prose > hr { border-color: rgba(255, 255, 255, 0.12); margin: 2.5rem 0; }
+  .prose > hr + :is(h1, h2, h3, h4) { margin-top: 0; }
+  .prose > :is(ul, ol) { margin: 0 0 1.25em; padding-left: 1.5em; }
+  .prose > ul, .prose > :is(ul, ol) ul { list-style: disc; }
+  .prose > ol, .prose > :is(ul, ol) ol { list-style: decimal; }
+  .prose > :is(ul, ol) :is(ul, ol) { margin: 0.4em 0; padding-left: 1.25em; }
+  .prose > :is(ul, ol) li { margin: 0.4em 0; padding-left: 0.25em; }
+  .prose > :is(ul, ol) li > p { margin: 0.5em 0; }
+  .prose > :is(ul, ol) li::marker { color: #FE0002; font-weight: 600; }
+  .prose > :is(p, ul, ol, table, blockquote) strong { color: #ffffff; font-weight: 700; }
+  .prose > :is(p, ul, ol, table, blockquote) a { color: #ff6e70; text-decoration: underline; text-decoration-color: rgba(255, 110, 112, 0.45); text-underline-offset: 3px; }
+  .prose > :is(p, ul, ol, table, blockquote) a strong { color: inherit; }
+  .prose > :is(p, ul, ol, table, blockquote) a:hover { text-decoration-color: currentColor; }
+  .prose > blockquote { margin: 1.5em 0; padding: 0.25em 0 0.25em 1.25em; border-left: 3px solid #FE0002; }
+  .prose > blockquote > p { margin: 0.5em 0; }
+  .prose > pre { margin: 1.5em 0; padding: 1rem 1.25rem; overflow-x: auto; border-radius: 0.75rem; font-size: 0.875rem; line-height: 1.6; }
+  .prose > table { display: block; width: 100%; overflow-x: auto; margin: 1.5em 0 2em; font-size: 0.9375rem; line-height: 1.55; border-collapse: collapse; }
+  .prose > table :is(th, td) { min-width: 8.5rem; padding: 0.7em 0.9em; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+  .prose > table th { color: #ffffff; font-weight: 700; background: #181920; border-bottom-color: rgba(254, 0, 2, 0.5); }
+  .prose > :first-child { margin-top: 0; }
+  .prose > :last-child { margin-bottom: 0; }
+  @media (min-width: 640px) {
+    .prose > :is(p, ul, ol, blockquote) { font-size: 1.0625rem; }
+    .prose > :is(h1, h2) { font-size: 1.75rem; }
+    .prose > h3 { font-size: 1.3rem; }
+  }
+}
+
+/* Printed on white paper: dark text */
+@media print {
+  .prose, .prose :is(p, li, td, th, strong, a) { color: #0f172a !important; }
+  .prose > table th { background: #f1f5f9 !important; }
+}
+
+/* ==========================================================================
    PRINT SPECIFICATION & EXECUTIVE PROSPECTUS STYLES
    Ensures crystal-clear, ink-friendly, executive output when printed or exported as PDF
    ========================================================================== */
