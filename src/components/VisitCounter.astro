@@ -1,5 +1,5 @@
 ---
-// Counts page views and taps on WhatsApp, Call and the enquiry form for the LivArt CRM's Website page.
+// Counts page views and taps on WhatsApp, Call, downloads and the enquiry form for the LivArt CRM's Website page.
 // Nothing personal is sent: "visit" is a random code that is forgotten when the browser tab closes.
 ---
 
@@ -17,7 +17,7 @@
     }
   }
 
-  function count(kind: 'view' | 'whatsapp' | 'call' | 'form', extra: Record<string, string> = {}) {
+  function count(kind: 'view' | 'whatsapp' | 'call' | 'form' | 'download', extra: Record<string, string> = {}) {
     try {
       const body = JSON.stringify({ kind, visit, page: location.pathname, ...extra });
       if (!navigator.sendBeacon?.(ADDRESS, body)) fetch(ADDRESS, { method: 'POST', body, keepalive: true }).catch(() => {});
@@ -32,7 +32,7 @@
     count('view', {
       ref: document.referrer.slice(0, 300),
       utm: q.get('utm_source') || '',
-      campaign: q.get('utm_campaign') || '',
+      campaign: q.get('utm_campaign') || q.get('via') || '', // "via" is added by our short links (vercel.json)
       ad: q.has('gclid') || q.has('gbraid') || q.has('wbraid') ? 'google' : q.has('fbclid') ? 'facebook' : ''
     });
 
@@ -40,6 +40,7 @@
       const href = (e.target as Element | null)?.closest?.('a')?.getAttribute('href') || '';
       if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) count('whatsapp');
       else if (/^tel:/i.test(href)) count('call');
+      else if (/\.(pdf|zip|docx?)([?#]|$)/i.test(href)) count('download');
     }, true);
     document.addEventListener('submit', e => {
       if ((e.target as Element | null)?.matches?.('.livart-lead-form')) count('form');

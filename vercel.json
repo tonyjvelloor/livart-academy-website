@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/face-shape-guide", "destination": "/blog/how-to-measure-your-face-shape-and-find-your-hairstyle/?via=face-shape-guide", "permanent": false },
+    { "source": "/face-shape-guide/", "destination": "/blog/how-to-measure-your-face-shape-and-find-your-hairstyle/?via=face-shape-guide", "permanent": false },
+    { "source": "/face-shape", "destination": "/blog/how-to-measure-your-face-shape-and-find-your-hairstyle/?via=face-shape", "permanent": false },
+    { "source": "/face-shape/", "destination": "/blog/how-to-measure-your-face-shape-and-find-your-hairstyle/?via=face-shape", "permanent": false }
+  ]
+}
