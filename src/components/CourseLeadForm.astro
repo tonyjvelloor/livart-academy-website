@@ -47,6 +47,8 @@ const allCourses = [
 
     <!-- FORM ELEMENT -->
     <form class="space-y-4 livart-lead-form" id={formId} data-course-default={courseName}>
+      <!-- Hidden from people; robots fill it in and are ignored -->
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
       <div>
         <label for={`${formId}-name`} class="block font-label-sm uppercase tracking-wider text-outline text-xs mb-1.5 font-medium">
           Candidate Full Name <span class="text-primary">*</span>
@@ -158,9 +160,9 @@ const allCourses = [
       <div class="w-16 h-16 bg-primary/20 text-primary border border-primary/40 rounded-full flex items-center justify-center mx-auto shadow-lg animate-bounce">
         <span class="material-symbols-outlined text-3xl">check_circle</span>
       </div>
-      <h4 class="font-headline-sm text-on-surface text-xl font-bold">Details Sent via WhatsApp!</h4>
+      <h4 class="success-title font-headline-sm text-on-surface text-xl font-bold">Enquiry Received!</h4>
       <p class="font-body-sm text-on-surface-variant max-w-sm mx-auto">
-        Thank you, <span class="font-semibold text-on-surface student-name-placeholder"></span>. Our admissions desk (+91 96332 11151) is sharing the complete syllabus breakdown and fee details on your WhatsApp.
+        Thank you, <span class="font-semibold text-on-surface student-name-placeholder"></span>. <span class="success-note">Our admissions desk (+91 96332 11151) has your details. For the quickest reply, press Send in the WhatsApp chat.</span>
       </p>
       <div class="pt-2">
         <a 
@@ -211,44 +213,28 @@ const allCourses = [
         submitText?.classList.add('hidden');
         spinner?.classList.remove('hidden');
 
-        // 1. SAVE TO LOCAL STORAGE BACKUP (Guarantees zero lost leads)
-        const leadRecord = {
-          timestamp: new Date().toISOString(),
-          name,
-          phone,
-          course,
-          batch,
-          campus,
-          pageUrl: window.location.href,
-          referrer: document.referrer || 'direct'
+        // 1. SAVE THE ENQUIRY IN THE LIVART CRM (tries up to 3 times)
+        const saveEnquiry = async () => {
+          for (let attempt = 0; attempt < 3; attempt++) {
+            if (attempt) await new Promise(r => setTimeout(r, attempt * 1500));
+            try {
+              const res = await fetch('https://tvpcjgdxmrksarxklfdk.supabase.co/functions/v1/website-lead', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, phone, course, batch, page: window.location.pathname, website: formData.get('website') || '' }),
+                keepalive: true // still delivered when WhatsApp opens over this page
+              });
+              if (res.ok) return true;
+              if (res.status < 500) return false;
+            } catch (err) {
+              console.warn('Enquiry not saved yet, trying again');
+            }
+          }
+          return false;
         };
+        const saving = saveEnquiry();
 
-        try {
-          const existingLeads = JSON.parse(localStorage.getItem('livart_leads') || '[]');
-          existingLeads.unshift(leadRecord);
-          localStorage.setItem('livart_leads', JSON.stringify(existingLeads));
-        } catch (err) {
-          console.warn('LocalStorage lead backup notice:', err);
-        }
-
-        // 2. CONNECT TO GOOGLE SHEET WEBHOOK
-        // Reads from window.LIVART_SHEET_WEBHOOK or localStorage configuration
-        const webhookUrl = (window as any).LIVART_SHEET_WEBHOOK || 
-          localStorage.getItem('livart_sheet_webhook') || 
-          'https://script.google.com/macros/s/AKfycbzLIVART_LEADS_FALLBACK/exec';
-
-        try {
-          await fetch(webhookUrl, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(leadRecord)
-          }).catch(e => console.log('Google Sheet webhook sync dispatched'));
-        } catch (webhookErr) {
-          console.log('Webhook dispatched, lead persisted in local cache.');
-        }
-
-        // 3. AUTOMATED WHATSAPP MESSAGE REDIRECT
+        // 2. OPEN WHATSAPP WITH THE MESSAGE READY
         const academyWhatsApp = '919633211151';
         const whatsappText = `Hi LivArt Beauty Academy Admissions,
 
@@ -263,10 +249,16 @@ Please share the official syllabus, batch schedule, and current fee structure wi
 
         const waUrl = `https://wa.me/${academyWhatsApp}?text=${encodeURIComponent(whatsappText)}`;
 
-        // Open WhatsApp in new tab
-        const opened = window.open(waUrl, '_blank');
+        window.open(waUrl, '_blank');
 
-        // 4. DISPLAY IN-PAGE SUCCESS STATE
+        // 3. SHOW THE RESULT ON THE PAGE
+        const saved = await saving;
+        const title = successState?.querySelector('.success-title');
+        const note = successState?.querySelector('.success-note');
+        if (!saved) {
+          if (title) title.textContent = 'One More Step';
+          if (note) note.textContent = 'Please press Send in the WhatsApp chat, or call us on +91 96332 11151, so that we get your enquiry.';
+        }
         if (namePlaceholder) namePlaceholder.textContent = name;
         if (whatsappDirectLink) whatsappDirectLink.href = waUrl;
 
