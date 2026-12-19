@@ -1,0 +1,48 @@
+---
+// Counts page views and taps on WhatsApp, Call and the enquiry form for the LivArt CRM's Website page.
+// Nothing personal is sent: "visit" is a random code that is forgotten when the browser tab closes.
+---
+
+<script>
+  const ADDRESS = 'https://tvpcjgdxmrksarxklfdk.supabase.co/functions/v1/website-visit';
+
+  function visitCode(): string {
+    const fresh = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+    try {
+      const code = sessionStorage.getItem('livart_visit') || fresh();
+      sessionStorage.setItem('livart_visit', code);
+      return code;
+    } catch {
+      return fresh(); // the browser blocks storage
+    }
+  }
+
+  function count(kind: 'view' | 'whatsapp' | 'call' | 'form', extra: Record<string, string> = {}) {
+    try {
+      const body = JSON.stringify({ kind, visit, page: location.pathname, ...extra });
+      if (!navigator.sendBeacon?.(ADDRESS, body)) fetch(ADDRESS, { method: 'POST', body, keepalive: true }).catch(() => {});
+    } catch {
+      // counting must never disturb the page
+    }
+  }
+
+  const visit = visitCode();
+  if (/(^|\.)livart\.co\.in$/.test(location.hostname) && !navigator.webdriver) {
+    const q = new URLSearchParams(location.search);
+    count('view', {
+      ref: document.referrer.slice(0, 300),
+      utm: q.get('utm_source') || '',
+      campaign: q.get('utm_campaign') || '',
+      ad: q.has('gclid') || q.has('gbraid') || q.has('wbraid') ? 'google' : q.has('fbclid') ? 'facebook' : ''
+    });
+
+    document.addEventListener('click', e => {
+      const href = (e.target as Element | null)?.closest?.('a')?.getAttribute('href') || '';
+      if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) count('whatsapp');
+      else if (/^tel:/i.test(href)) count('call');
+    }, true);
+    document.addEventListener('submit', e => {
+      if ((e.target as Element | null)?.matches?.('.livart-lead-form')) count('form');
+    }, true);
+  }
+</script>

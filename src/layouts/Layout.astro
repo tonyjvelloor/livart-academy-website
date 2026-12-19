@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import InstagramVideoModal from '../components/InstagramVideoModal.astro';
 import MobileStickyBar from '../components/MobileStickyBar.astro';
+import VisitCounter from "../components/VisitCounter.astro";
 import MobileNavigationDrawer from '../components/MobileNavigationDrawer.astro';
 
 interface Props {
@@ -423,5 +424,8 @@ const finalSchema = schema || defaultSchema;
 
 		<!-- Sticky Mobile Bottom Action Bar (High-Conversion CTAs) -->
 		<MobileStickyBar isMalayalam={isMl} />
+
+		<!-- Visit counter for the LivArt CRM -->
+		<VisitCounter />
 	</body>
 </html>
