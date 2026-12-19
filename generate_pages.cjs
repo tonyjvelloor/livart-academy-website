@@ -88,7 +88,7 @@ const pages = [
                 </div>
                 <div class="flex items-center gap-3">
                     <span class="material-symbols-outlined text-primary-fixed">mail</span>
-                    <div>connect@livart.co.in</div>
+                    <div>noblet@livart.co.in</div>
                 </div>
                 <div class="flex items-center gap-3">
                     <span class="material-symbols-outlined text-outline">schedule</span>
