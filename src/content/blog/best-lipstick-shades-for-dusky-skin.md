@@ -5,7 +5,7 @@ pubDate: 2026-12-26
 author: "Stephy Sebastian & LivArt Faculty"
 category: "Bridal & Artistry"
 readTime: "5 min read"
-image: "/images/academy-live/kpop_glam_fashion_show.jpg"
+image: "/images/academy-live/dusky_skin_berry_lipstick.jpg"
 featured: false
 ---
 
